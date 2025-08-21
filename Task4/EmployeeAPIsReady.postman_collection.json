@@ -1,0 +1,107 @@
+{
+  "info": {
+    "_postman_id": "12345678-abcd-ef12-3456-abcdef123456",
+    "name": "Employee Management APIs - Fully Dynamic",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create Department",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {
+          "mode":"raw",
+          "raw":"{\n    \"name\": \"HR\"\n}"
+        },
+        "url": {"raw":"http://127.0.0.1:8000/api/department/","protocol":"http","host":["127.0.0.1"],"port":"8000","path":["api","department"]}
+      },
+      "event":[
+        {
+          "listen":"test",
+          "script":{
+            "exec":[
+              "var jsonData = pm.response.json();",
+              "pm.environment.set(\"departmentUUID\", jsonData.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {
+          "mode":"raw",
+          "raw":"{\n    \"name\": \"John Doe\",\n    \"department\": \"{{departmentUUID}}\",\n    \"baseSalary\": 50000\n}"
+        },
+        "url": {"raw":"http://127.0.0.1:8000/api/employee/","protocol":"http","host":["127.0.0.1"],"port":"8000","path":["api","employee"]}
+      },
+      "event":[
+        {
+          "listen":"test",
+          "script":{
+            "exec":[
+              "var jsonData = pm.response.json();",
+              "pm.environment.set(\"employeeID\", jsonData.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Set Base Salary",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {
+          "mode":"raw",
+          "raw":"{\n    \"id\": {{employeeID}},\n    \"baseSalary\": 60000\n}"
+        },
+        "url": {"raw":"http://127.0.0.1:8000/api/employee/salary/","protocol":"http","host":["127.0.0.1"],"port":"8000","path":["api","employee","salary"]}
+      }
+    },
+    {
+      "name": "4. Update Leave Count",
+      "request": {
+        "method": "PUT",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {
+          "mode":"raw",
+          "raw":"{\n    \"employeeId\": {{employeeID}},\n    \"month\": \"August\",\n    \"year\": \"2025\",\n    \"leaves\": 2\n}"
+        },
+        "url": {"raw":"http://127.0.0.1:8000/api/employee/leave/","protocol":"http","host":["127.0.0.1"],"port":"8000","path":["api","employee","leave"]}
+      }
+    },
+    {
+      "name": "5. Calculate Payable Salary",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": {
+          "mode":"raw",
+          "raw":"{\n    \"employeeId\": {{employeeID}},\n    \"month\": \"August\",\n    \"year\": \"2025\"\n}"
+        },
+        "url": {"raw":"http://127.0.0.1:8000/api/employee/payable/","protocol":"http","host":["127.0.0.1"],"port":"8000","path":["api","employee","payable"]}
+      }
+    },
+    {
+      "name": "6. High Earners in Department",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {"raw":"http://127.0.0.1:8000/api/department/{{departmentUUID}}/high-earners/","protocol":"http","host":["127.0.0.1"],"port":"8000","path":["api","department","{{departmentUUID}}","high-earners"]}
+      }
+    },
+    {
+      "name": "7. High Earners in Specific Month",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {"raw":"http://127.0.0.1:8000/api/high-earners/August/2025/","protocol":"http","host":["127.0.0.1"],"port":"8000","path":["api","high-earners","August","2025"]}
+      }
+    }
+  ]
+}
